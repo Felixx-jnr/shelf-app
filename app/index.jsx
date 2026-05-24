@@ -23,15 +23,15 @@ const Home = () => {
 
       <Link
         style={styles.link}
-        href="/about"
+        href="/login"
       >
-        <ThemedText>About Page</ThemedText>
+        <ThemedText>Login Page</ThemedText>
       </Link>
       <Link
         style={styles.link}
-        href="/contact"
+        href="/register"
       >
-        <ThemedText>Contact Page</ThemedText>
+        <ThemedText>Register Page</ThemedText>
       </Link>
     </ThemedView>
   );
