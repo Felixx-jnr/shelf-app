@@ -1,4 +1,9 @@
-import { Text, StyleSheet, TouchableWithoutFeedback } from "react-native";
+import {
+  Text,
+  StyleSheet,
+  Keyboard,
+  TouchableWithoutFeedback,
+} from "react-native";
 import ThemedView from "../../components/ThemedView";
 import ThemedText from "../../components/ThemedText";
 
