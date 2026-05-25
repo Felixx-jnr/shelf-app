@@ -33,6 +33,27 @@ const Home = () => {
       >
         <ThemedText>Register Page</ThemedText>
       </Link>
+
+      <Link
+        style={styles.link}
+        href="/profile"
+      >
+        <ThemedText>Profile Page</ThemedText>
+      </Link>
+
+      <Link
+        style={styles.link}
+        href="/create"
+      >
+        <ThemedText>Create Page</ThemedText>
+      </Link>
+
+      <Link
+        style={styles.link}
+        href="/books"
+      >
+        <ThemedText>Reading List Page</ThemedText>
+      </Link>
     </ThemedView>
   );
 };
