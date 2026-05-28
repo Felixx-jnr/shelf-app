@@ -1,23 +1,38 @@
 import {
+  Keyboard,
   StyleSheet,
   Text,
-  Keyboard,
   TouchableWithoutFeedback,
 } from "react-native";
-import ThemedView from "../../components/ThemedView";
-import ThemedText from "../../components/ThemedText";
-import ThemedButton from "../../components/ThemedButton";
-import ThemedTextInput from "../../components/ThemedTextInput";
-import Spacer from "../../components/Spacer";
 import { Link } from "expo-router";
 import { useState } from "react";
+import { useUser } from "../../hooks/useUser";
+
+import ThemedView from "../../components/ThemedView";
+import ThemedText from "../../components/ThemedText";
+import Spacer from "../../components/Spacer";
+import ThemedButton from "../../components/ThemedButton";
+import ThemedTextInput from "../../components/ThemedTextInput";
+import { Colors } from "../../constants/Colors";
 
 const Register = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const handleSubmit = () => {
-    console.log("Register button pressed", email, password);
+  const [error, setError] = useState(null);
+
+  const { user, register } = useUser();
+
+  const handleSubmit = async () => {
+    setError(null);
+
+    try {
+      await register(email, password);
+      console.log("current user is: ", user);
+    } catch (error) {
+      setError(error.message);
+    }
   };
+
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
       <ThemedView style={styles.container}>
@@ -26,31 +41,38 @@ const Register = () => {
           title={true}
           style={styles.title}
         >
-          Register for an Account
+          Register an Account
         </ThemedText>
 
+        <Spacer />
         <ThemedTextInput
-          style={{ width: " 80%", marginBottom: 20 }}
+          style={{ marginBottom: 20, width: "80%" }}
           placeholder="Email"
-          keyboardType="email-address"
-          onChangeText={setEmail}
           value={email}
+          onChangeText={setEmail}
+          keyboardType="email-address"
         />
+
         <ThemedTextInput
-          style={{ width: " 80%", marginBottom: 20 }}
+          style={{ marginBottom: 20, width: "80%" }}
           placeholder="Password"
-          secureTextEntry
-          onChangeText={setPassword}
           value={password}
+          onChangeText={setPassword}
+          secureTextEntry
         />
 
         <ThemedButton onPress={handleSubmit}>
           <Text style={{ color: "#f2f2f2" }}>Register</Text>
         </ThemedButton>
 
-        <Spacer height={100} />
+        <Spacer />
+        {error && <Text style={styles.error}>{error}</Text>}
 
-        <Link href="/login">
+        <Spacer height={100} />
+        <Link
+          href="/login"
+          replace
+        >
           <ThemedText style={{ textAlign: "center" }}>Login instead</ThemedText>
         </Link>
       </ThemedView>
@@ -66,10 +88,18 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-
   title: {
     textAlign: "center",
     fontSize: 18,
     marginBottom: 30,
+  },
+  error: {
+    color: Colors.warning,
+    padding: 10,
+    backgroundColor: "#f5c1c8",
+    borderColor: Colors.warning,
+    borderWidth: 1,
+    borderRadius: 6,
+    margin: 10,
   },
 });
