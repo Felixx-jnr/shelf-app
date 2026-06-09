@@ -27,8 +27,15 @@ export const BooksProvider = ({ children }) => {
     }
   }
 
+  //fetch a single book by id
   async function fetchBookById(id) {
     try {
+      const response = await databases.getDocument(
+        DATABASE_ID,
+        COLLECTION_ID,
+        id,
+      );
+      return response;
     } catch (error) {
       console.error(error.messagge);
     }
@@ -53,8 +60,10 @@ export const BooksProvider = ({ children }) => {
     }
   }
 
+  //delete a book
   async function deleteBook(id) {
     try {
+      await databases.deleteDocument(DATABASE_ID, COLLECTION_ID, id);
     } catch (error) {
       console.error(error.messagge);
     }
